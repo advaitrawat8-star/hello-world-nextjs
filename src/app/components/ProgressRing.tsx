@@ -1,10 +1,13 @@
 "use client";
 
+import { useCountUp } from "../lib/useCountUp";
+
 type Props = {
   /** 0..1 */
   value: number;
   size?: number;
   stroke?: number;
+  /** Override the centre text. If omitted, the percentage counts up. */
   label?: string;
   sublabel?: string;
 };
@@ -20,6 +23,9 @@ export default function ProgressRing({
   const circ = 2 * Math.PI * r;
   const clamped = Math.max(0, Math.min(1, value));
   const offset = circ * (1 - clamped);
+  // Count the number up over the same window the ring takes to draw, so the
+  // digit and the arc finish together — they read as one intentional motion.
+  const shown = useCountUp(Math.round(clamped * 100), 1100);
 
   return (
     <div className="ring" style={{ width: size, height: size }}>
@@ -54,7 +60,7 @@ export default function ProgressRing({
         />
       </svg>
       <div className="ring-center">
-        <span className="ring-value">{label ?? `${Math.round(clamped * 100)}%`}</span>
+        <span className="ring-value">{label ?? `${Math.round(shown)}%`}</span>
         {sublabel && <span className="ring-sub">{sublabel}</span>}
       </div>
     </div>

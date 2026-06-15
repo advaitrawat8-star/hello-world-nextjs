@@ -22,6 +22,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 
 export default function Onboarding({ onCreate, onCancel }: Props) {
   const [step, setStep] = useState(0);
+  const [dir, setDir] = useState<1 | -1>(1);
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("health");
   const [why, setWhy] = useState("");
@@ -46,8 +47,18 @@ export default function Onboarding({ onCreate, onCancel }: Props) {
 
   const TOTAL = 4;
 
+  const goBack = () => {
+    if (step === 0) {
+      onCancel();
+    } else {
+      setDir(-1);
+      setStep((s) => s - 1);
+    }
+  };
+
   const next = () => {
     if (step < TOTAL - 1) {
+      setDir(1);
       setStep((s) => s + 1);
     } else {
       onCreate({
@@ -73,7 +84,7 @@ export default function Onboarding({ onCreate, onCancel }: Props) {
   return (
     <div className="onboard">
       <div className="onboard-head">
-        <button className="link-btn" onClick={step === 0 ? onCancel : () => setStep((s) => s - 1)}>
+        <button className="link-btn" onClick={goBack}>
           {step === 0 ? "← Back" : "← Previous"}
         </button>
         <div className="steps">
@@ -83,7 +94,10 @@ export default function Onboarding({ onCreate, onCancel }: Props) {
         </div>
       </div>
 
-      <div key={step} className="onboard-step fade-in-up">
+      <div
+        key={step}
+        className={`onboard-step ${dir === 1 ? "step-next" : "step-prev"}`}
+      >
         {step === 0 && (
           <>
             <p className="eyebrow">The Goal</p>

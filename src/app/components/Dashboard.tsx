@@ -4,8 +4,31 @@ import { useState } from "react";
 import { AppState, Goal } from "../lib/types";
 import { Stats, prettyDeadline, todayKey } from "../lib/metrics";
 import { CoachMessage } from "../lib/coach";
+import { useCountUp } from "../lib/useCountUp";
 import ProgressRing from "./ProgressRing";
 import Heatmap from "./Heatmap";
+
+/** A single stat whose number eases up to its value when it appears. */
+function Stat({
+  value,
+  suffix = "",
+  label,
+}: {
+  value: number;
+  suffix?: string;
+  label: string;
+}) {
+  const shown = Math.round(useCountUp(value));
+  return (
+    <div className="stat">
+      <span className="stat-num">
+        {shown}
+        {suffix}
+      </span>
+      <span className="stat-label">{label}</span>
+    </div>
+  );
+}
 
 type Props = {
   goal: Goal;
@@ -41,7 +64,7 @@ export default function Dashboard({
 
   return (
     <div className="dash">
-      <header className="dash-top fade-in-up">
+      <header className="dash-top reveal" style={{ ["--i" as string]: 0 }}>
         <div>
           <p className="eyebrow">Your commitment</p>
           <h1 className="dash-goal">{goal.title}</h1>
@@ -80,7 +103,10 @@ export default function Dashboard({
         </div>
       </header>
 
-      <section className={`coach coach-${coach.tone} fade-in-up`}>
+      <section
+        className={`coach coach-${coach.tone} reveal`}
+        style={{ ["--i" as string]: 1 }}
+      >
         <div className="coach-avatar">
           <span className="coach-pulse" />
           🧭
@@ -91,38 +117,26 @@ export default function Dashboard({
         </div>
       </section>
 
-      <section className="status-card fade-in-up">
-        <ProgressRing
-          value={stats.progress}
-          label={`${Math.round(stats.progress * 100)}%`}
-          sublabel="on your way"
-        />
+      <section className="status-card reveal" style={{ ["--i" as string]: 2 }}>
+        <ProgressRing value={stats.progress} sublabel="on your way" />
         <div className="status-meta">
           <div className={`verdict ${stats.onTrack ? "good" : "bad"}`}>
             {stats.onTrack ? "● On track" : "● Falling behind"}
           </div>
           <div className="stat-grid">
-            <div className="stat">
-              <span className="stat-num">{stats.streak}🔥</span>
-              <span className="stat-label">day streak</span>
-            </div>
-            <div className="stat">
-              <span className="stat-num">{Math.round(stats.consistency * 100)}%</span>
-              <span className="stat-label">consistency</span>
-            </div>
-            <div className="stat">
-              <span className="stat-num">{stats.completedDays}</span>
-              <span className="stat-label">days won</span>
-            </div>
-            <div className="stat">
-              <span className="stat-num">{stats.bestStreak}</span>
-              <span className="stat-label">best streak</span>
-            </div>
+            <Stat value={stats.streak} suffix="🔥" label="day streak" />
+            <Stat
+              value={Math.round(stats.consistency * 100)}
+              suffix="%"
+              label="consistency"
+            />
+            <Stat value={stats.completedDays} label="days won" />
+            <Stat value={stats.bestStreak} label="best streak" />
           </div>
         </div>
       </section>
 
-      <section className="today-card fade-in-up">
+      <section className="today-card reveal" style={{ ["--i" as string]: 3 }}>
         <div className="today-head">
           <h3>Today&apos;s actions</h3>
           {stats.doneToday && <span className="badge-done">Locked in ✓</span>}
@@ -177,7 +191,7 @@ export default function Dashboard({
         )}
       </section>
 
-      <section className="panel fade-in-up">
+      <section className="panel reveal" style={{ ["--i" as string]: 4 }}>
         <h3>Last 5 weeks</h3>
         <Heatmap state={state} />
         <div className="legend">
@@ -186,7 +200,7 @@ export default function Dashboard({
         </div>
       </section>
 
-      <section className="why-card fade-in-up">
+      <section className="why-card reveal" style={{ ["--i" as string]: 5 }}>
         <p className="eyebrow">Remember why</p>
         <p className="why-text">&ldquo;{goal.why}&rdquo;</p>
         <p className="stake-line">
