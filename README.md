@@ -4,6 +4,18 @@ Example app for [Webflow Cloud](https://webflow.com/cloud): a Next.js + React pr
 
 [![Deploy to Webflow](https://webflow.com/img/deploy-dark.svg)](https://webflow.com/dashboard/cloud/deploy?repo=https://github.com/Webflow-Examples/hello-world-nextjs)
 
+## Get a shareable link (deploy)
+
+The fastest way to a public URL is Vercel — it builds Next.js natively, no config needed:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/git/external?repository-url=https://github.com/advaitrawat8-star/hello-world-nextjs)
+
+1. Open [vercel.com/new](https://vercel.com/new) and import `advaitrawat8-star/hello-world-nextjs`.
+2. Pick the branch `claude/ai-solutions-website-rzgd5d` (or merge it to `main` first).
+3. Click **Deploy**. You get a link like `https://hello-world-nextjs.vercel.app`.
+
+Other targets the repo is wired for: **Cloudflare** (`npm run deploy` via OpenNext, needs `wrangler login`) and **Webflow Cloud** (the Deploy button above).
+
 ## Project structure
 
 ```text
