@@ -1,17 +1,32 @@
 import type { Metadata, Viewport } from "next";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 
+const display = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const sans = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Unsolved · AI ideas for problems nobody is building for",
+  title: "Keepsake — Your family's stories, kept in their own voice",
   description:
-    "An interactive pocket deck of real-world problems waiting for AI — vocal health, medication safety, repair culture, crowd safety, knowledge capture and dying languages.",
+    "Keepsake gently interviews the people you love and turns a lifetime of memories into a beautiful, lasting keepsake — in their voice, in their words. Before the stories fade.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08080c",
+  themeColor: "#f6f1e9",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
   viewportFit: "cover",
 };
 
@@ -21,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );
