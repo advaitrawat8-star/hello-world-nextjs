@@ -13,6 +13,7 @@ export default function Home() {
       <Memory />
       <Keep />
       <Voices />
+      <Pricing />
       <Closing />
       <Footer />
     </main>
@@ -64,6 +65,11 @@ function Nav() {
       <a className="wordmark" href="#top">
         Keepsake
       </a>
+      <div className="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#memory">A memory</a>
+        <a href="#pricing">Pricing</a>
+      </div>
       <a className="nav-cta" href="#start">
         Begin a story
       </a>
@@ -75,30 +81,46 @@ function Hero() {
   const { ref, shown } = useReveal<HTMLElement>();
   return (
     <header id="top" className={`hero ${shown ? "in" : ""}`} ref={ref}>
-      <p className="eyebrow">
-        <span className="eyebrow-line" /> A keepsake for the people you love
-      </p>
-      <h1 className="hero-title">
-        Their stories deserve
-        <br />
-        to <em>outlive</em> them.
-      </h1>
-      <p className="hero-lede">
-        Keepsake sits with your mother, your grandfather, the ones who carry the
-        family&apos;s memory — and gently draws out a lifetime of stories. Kept
-        forever, in their own voice.
-      </p>
-      <div className="hero-actions">
-        <a className="btn btn-primary" href="#start">
-          Begin a story
-        </a>
-        <a className="btn btn-ghost" href="#how">
-          See how it feels
-        </a>
+      <div className="hero-copy">
+        <p className="eyebrow">
+          <span className="eyebrow-line" /> A keepsake for the people you love
+        </p>
+        <h1 className="hero-title">
+          Their stories deserve
+          <br />
+          to <em>outlive</em> them.
+        </h1>
+        <p className="hero-lede">
+          Keepsake sits with your mother, your grandfather, the ones who carry
+          the family&apos;s memory — and gently draws out a lifetime of stories.
+          Kept forever, in their own voice.
+        </p>
+        <div className="hero-actions">
+          <a className="btn btn-primary" href="#start">
+            Begin a story
+          </a>
+          <a className="btn btn-ghost" href="#how">
+            See how it feels
+          </a>
+        </div>
+        <p className="hero-foot">
+          No app for them to learn. They simply talk — like they always have.
+        </p>
       </div>
-      <p className="hero-foot">
-        No app for them to learn. They simply talk — like they always have.
-      </p>
+
+      <div className="hero-figure" aria-hidden>
+        <div className="book">
+          <div className="book-spine" />
+          <div className="book-cover">
+            <span className="book-ornament">❦</span>
+            <span className="book-title">The Life &amp; Times of Salvatore</span>
+            <span className="book-rule" />
+            <span className="book-sub">as told to his family</span>
+            <span className="book-years">1939 — present</span>
+            <span className="book-foot">A Keepsake edition</span>
+          </div>
+        </div>
+      </div>
     </header>
   );
 }
@@ -209,7 +231,7 @@ function Memory() {
   }
 
   return (
-    <section className={`memory ${shown ? "in" : ""}`} ref={ref}>
+    <section id="memory" className={`memory ${shown ? "in" : ""}`} ref={ref}>
       <SectionLabel text="A memory, kept" />
       <figure className="memory-card">
         <div className="memory-head">
@@ -316,6 +338,125 @@ function Voices() {
         </p>
         <footer>— Priya, who started two months too soon to be too late</footer>
       </blockquote>
+    </section>
+  );
+}
+
+const PLANS = [
+  {
+    name: "The Archive",
+    blurb: "Begin keeping the stories, in their own voice.",
+    monthly: 15,
+    features: [
+      "A warm 20-minute call each week",
+      "Transcribed & gathered into chapters",
+      "Every story saved as audio, in their voice",
+      "A private digital archive for the family",
+    ],
+    cta: "Start the Archive",
+    featured: false,
+  },
+  {
+    name: "The Keepsake",
+    blurb: "The stories, bound into something you can hold.",
+    monthly: 35,
+    features: [
+      "Everything in The Archive",
+      "A cloth-bound printed book, reprinted yearly",
+      "Up to 3 relatives add their own questions",
+      "“Ask anything” searchable archive",
+    ],
+    cta: "Choose The Keepsake",
+    featured: true,
+  },
+  {
+    name: "The Legacy",
+    blurb: "An heirloom built to pass down for generations.",
+    monthly: 79,
+    features: [
+      "Everything in The Keepsake",
+      "A leather-bound heirloom edition",
+      "Multiple storytellers, woven together",
+      "A dedicated memory curator",
+      "Priority scheduling, whenever they're ready",
+    ],
+    cta: "Choose The Legacy",
+    featured: false,
+  },
+];
+
+function Pricing() {
+  const { ref, shown } = useReveal<HTMLElement>();
+  const [yearly, setYearly] = useState(false);
+
+  return (
+    <section id="pricing" className={`pricing ${shown ? "in" : ""}`} ref={ref}>
+      <SectionLabel text="Pricing" />
+      <div className="pricing-head">
+        <h2 className="pricing-title">
+          A small price for something
+          <br />
+          you can never buy back.
+        </h2>
+        <div className="bill-toggle" role="group" aria-label="Billing period">
+          <button
+            className={!yearly ? "is-on" : ""}
+            onClick={() => setYearly(false)}
+          >
+            Monthly
+          </button>
+          <button
+            className={yearly ? "is-on" : ""}
+            onClick={() => setYearly(true)}
+          >
+            Yearly
+            <span className="bill-save">2 months free</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="plan-grid">
+        {PLANS.map((p, i) => {
+          const price = yearly ? p.monthly * 10 : p.monthly;
+          return (
+            <article
+              key={p.name}
+              className={`plan ${p.featured ? "is-featured" : ""}`}
+              style={{ transitionDelay: `${i * 80}ms` }}
+            >
+              {p.featured && <span className="plan-flag">Most loved</span>}
+              <h3 className="plan-name">{p.name}</h3>
+              <p className="plan-blurb">{p.blurb}</p>
+              <div className="plan-price">
+                <span className="plan-amount" key={`${p.name}-${yearly}`}>
+                  ${price}
+                </span>
+                <span className="plan-per">/{yearly ? "year" : "month"}</span>
+              </div>
+              <ul className="plan-features">
+                {p.features.map((f) => (
+                  <li key={f}>
+                    <span className="tick" aria-hidden>
+                      ✦
+                    </span>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="#start"
+                className={`btn ${p.featured ? "btn-primary" : "btn-ghost"} plan-cta`}
+              >
+                {p.cta}
+              </a>
+            </article>
+          );
+        })}
+      </div>
+      <p className="pricing-note">
+        Every plan is a gift you set up once. Cancel anytime — the stories
+        you&apos;ve already kept are yours forever.
+      </p>
     </section>
   );
 }
