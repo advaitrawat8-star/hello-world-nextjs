@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": "crema/web-build",
+  "rewrites": [{ "source": "/((?!_expo|assets|favicon).*)", "destination": "/index.html" }]
+}
